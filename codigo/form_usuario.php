@@ -10,7 +10,7 @@
 <body>
     <h1> Cadastro de Usuário</h1>
 
-    <form action="salvar_usuario.php" method="GET">
+    <form action="salvar_usuario.php" method="POST" enctype="multipart/form-data">
 
         Nome: <br>
         <input type="text" name="nome"> <br><br>

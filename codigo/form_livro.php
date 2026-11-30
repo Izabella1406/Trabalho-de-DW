@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Livros</title>
 </head>
+
 <body>
     <h1> Cadastro de Livro</h1>
-    <form action= "salvar_livro.php" method="GET" >
+
+    <form action="salvar_livro.php" method="POST" enctype="multipart/form-data">
 
         Titulo: <br>
         <input type="text" name="titulo"> <br><br>
@@ -16,7 +19,8 @@
         <input type="date" name="ano_publicacao"> <br><br>
 
         Id Autor: <br>
-         <select name="idautor">
+        <select name="idautor">
+
             <?php
             require_once "conexao.php";
 
@@ -29,15 +33,16 @@
             while ($autores = mysqli_fetch_array($autor)) {
                 $autores_id = $autores['idautor'];
                 $autores_nome = $autores['nome'];
-               
-                echo "<option value='$autores_id'>$autores_nome</option>";
-            }
-        
-         ?>
-         </select>
 
-       Id Categoria: <br>
-         <select name="idcategoria">
+                echo "<option value='$autores_id'> $autores_nome</option>";
+            }
+
+            ?>
+        </select>
+
+        Id Categoria: <br>
+        <select name="idcategoria">
+
             <?php
             require_once "conexao.php";
 
@@ -50,14 +55,19 @@
             while ($categorias = mysqli_fetch_array($categoria)) {
                 $categorias_id = $categorias['idcategoria'];
                 $categorias_genero = $categorias['genero'];
-               
-                echo "<option value='$categorias_id'>$categorias_genero</option>";
+
+                echo "<option value='$categorias_id'> $categorias_genero</option>";
             }
-         
-         ?>
-         </select>
+
+            ?>
+        </select>
+
+        Foto: <br>
+        <input type="file" name="foto"> <br><br>
 
 
         <input type="submit" value="Salvar">
+
 </body>
+
 </html>

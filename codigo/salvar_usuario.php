@@ -1,10 +1,11 @@
 <?php
 require_once "conexao.php";
 
-$nome = $_GET['nome'];
-$email = $_GET['email'];
-$telefone = $_GET['telefone'];
-$senha = $_GET['senha'];
+$nome = $_POST['nome'];
+$email = $_POST['email'];
+$telefone = $_POST['telefone'];
+$senha = $_POST['senha'];
+
 
 $senha_nova = password_hash($senha, PASSWORD_DEFAULT);
 
@@ -22,6 +23,6 @@ move_uploaded_file($caminho_temporario, $caminho_destino);
 $sql = "INSERT INTO usuario (nome, email, telefone, senha, foto) VALUES (?, ?, ?, ?, ?)";
 
 $comando = mysqli_prepare($conexao, $sql);
-mysqli_stmt_bind_param($comando, "sssss", $nome, $email, $telefone, $senha);
+mysqli_stmt_bind_param($comando, "sssss", $nome, $email, $telefone, $senha_nova, $novo_nome);
 mysqli_stmt_execute($comando);
 header("Location: index.php");
