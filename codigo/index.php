@@ -6,15 +6,16 @@
     <title>Index</title>
 </head>
 <body>
-    <h1> Index</h1>
-     <ul>
-        <li><a href="form_usuario.php">Cadastro de Usuario</a></li>
-        <li><a href="form_autor.php">Cadastro de Autor</a></li>
-        <li><a href="form_categoria.php">Cadastro de Categoria</a></li>
-        <li><a href="form_livro.php">Cadastro de Livros</a></li>
-        <li><a href="form_reserva.php">Cadastro de reserva</a></li>
+   <form action="verificar_login.php" method="post">
+        E-mail: <br>
+        <input type="text" name="email"> <br><br>
+        Senha: <br>
+        <input type="text" name="senha"> <br><br>
 
-    </ul>
+        <input type="submit" value="Logar">
+
+        <a href="form_usuario.php">Não tem conta? Crie agora!</a>
+    </form>
 
 </body>
 </html>
