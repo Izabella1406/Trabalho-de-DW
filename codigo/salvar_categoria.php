@@ -9,4 +9,4 @@ $comando = mysqli_prepare($conexao, $sql);
 mysqli_stmt_bind_param($comando, "s", $genero);
 mysqli_stmt_execute($comando);
 
-header("Location: index.php");
+header("Location: home.php");

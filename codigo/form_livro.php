@@ -39,7 +39,7 @@
 
             ?>
         </select>
-
+        <br><br>
         Id Categoria: <br>
         <select name="idcategoria">
 
@@ -61,12 +61,12 @@
 
             ?>
         </select>
-
+        <br><br>
         Foto: <br>
         <input type="file" name="foto"> <br><br>
 
 
-        <input type="submit" value="Salvar">
+        <input type="submit" value="Cadastrar">
 
 </body>
 

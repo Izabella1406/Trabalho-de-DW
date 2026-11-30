@@ -20,7 +20,7 @@ move_uploaded_file($caminho_temporario, $caminho_destino);
 $sql = "INSERT INTO livro (titulo, ano_publicacao, idautor, idcategoria, foto) VALUES (?,?,?,?,?)";
 
 $comando = mysqli_prepare($conexao, $sql);
-mysqli_stmt_bind_param($comando, "sssss", $titulo, $ano_publicacao, $id_autor, $id_categoria);
+mysqli_stmt_bind_param($comando, "ssiis", $titulo, $ano_publicacao, $id_autor, $id_categoria, $novo_nome);
 mysqli_stmt_execute($comando);
 
-header("Location: index.php");
+header("Location: home.php");

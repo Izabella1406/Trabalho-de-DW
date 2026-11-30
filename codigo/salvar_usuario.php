@@ -25,4 +25,4 @@ $sql = "INSERT INTO usuario (nome, email, telefone, senha, foto) VALUES (?, ?, ?
 $comando = mysqli_prepare($conexao, $sql);
 mysqli_stmt_bind_param($comando, "sssss", $nome, $email, $telefone, $senha_nova, $novo_nome);
 mysqli_stmt_execute($comando);
-header("Location: index.php");
+header("Location: home.php");
