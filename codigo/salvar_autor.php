@@ -22,3 +22,4 @@ if ($id_autor == 0) {
 
 mysqli_stmt_execute($comando);
 echo "Edição realizada! ";
+header("Location: home.php");
