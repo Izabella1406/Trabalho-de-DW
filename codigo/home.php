@@ -14,6 +14,11 @@
     <a href="form_autor.php">Formulario de Autor</a> <br>
     <a href="form_reserva.php">Formulario de Reserva</a> <br>
     <a href="listar_reserva.php">Lista de Reserva</a> <br>
+    <a href="listar_autor.php"> Lista de Autor</a> <br>
+    <a href="listar_categoria.php"> Lista de Categoria</a> <br>
+    <a href="listar_livro.php"> Lista de Livro</a> <br>
+    <a href="listar_usuario.php"> Lista de Usuario</a> <br>
+    <a href="pesquisar_reserva.php"> Pesquisa</a> <br>
     <a href="deslogar.php">Deslogar</a> <br>
 </body>
 

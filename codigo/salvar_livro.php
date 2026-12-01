@@ -1,6 +1,8 @@
 <?php
 require_once "conexao.php";
+require_once "verificar_sessao.php";
 
+$id_livro = $_POST['idlivro'];
 $titulo = $_POST['titulo'];
 $ano_publicacao = $_POST['ano_publicacao'];
 $id_autor = $_POST['idautor'];
@@ -17,10 +19,21 @@ $caminho_destino = "imagem_livro/" . $novo_nome;
 
 move_uploaded_file($caminho_temporario, $caminho_destino);
 
-$sql = "INSERT INTO livro (titulo, ano_publicacao, idautor, idcategoria, foto) VALUES (?,?,?,?,?)";
+if($id_livro == 0){
+    $sql = "INSERT INTO livro (titulo, ano_publicacao, idautor, idcategoria, foto) VALUES (?,?,?,?,?)";
 
-$comando = mysqli_prepare($conexao, $sql);
-mysqli_stmt_bind_param($comando, "ssiis", $titulo, $ano_publicacao, $id_autor, $id_categoria, $novo_nome);
-mysqli_stmt_execute($comando);
+   $comando = mysqli_prepare($conexao, $sql);
+   mysqli_stmt_bind_param($comando, "ssiis", $titulo, $ano_publicacao, $id_autor, $id_categoria, $novo_nome);
+   mysqli_stmt_execute($comando);
+}
+
+else{
+     $sql = "UPDATE livro SET titulo = ?, ano_publicacao = ?, idautor = ?, idcategoria = ?, foto = ? WHERE idlivro = ?";
+
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando,"sssssi", $titulo, $ano_publicacao, $id_autor, $id_categoria, $novo_nome, $id_livro);
+    mysqli_stmt_execute($comando);
+
+}
 
 header("Location: home.php");

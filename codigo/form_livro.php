@@ -1,3 +1,34 @@
+<?php
+ if (isset($_GET['idlivro'])) {
+     $id_livro = $_GET['idlivro'];
+
+       require_once "conexao.php";
+       $sql = "SELECT * FROM livro WHERE idlivro = ?";
+       
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($comando, "i", $id_livro);
+        mysqli_stmt_execute($comando);
+        $resultado = mysqli_stmt_get_result($comando);
+
+        $linha = mysqli_fetch_array($resultado);
+        $titulo = $linha['titulo'];
+        $ano_publicacao = $linha['ano_publicacao'];
+        $id_autor = $linha['idautor'];
+        $id_categoria = $linha['idcategoria'];
+        $foto = $linha['foto'];
+        
+    }
+
+else {
+    $id_usuario = 0;
+    $titulo = '';
+    $ano_publicacao = '';
+    $id_autor = '';
+    $id_categoria = '';
+    $foto = '';
+ }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
