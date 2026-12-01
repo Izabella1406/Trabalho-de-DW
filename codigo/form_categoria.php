@@ -1,23 +1,39 @@
+<?php
+ if (isset($_GET['idcategoria'])) {
+     $id_categoria = $_GET['idcategoria'];
+
+       require_once "conexao.php";
+       $sql = "SELECT * FROM categoria WHERE idcategoria = ?";
+       
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($comando, "i", $id_categoria);
+        mysqli_stmt_execute($comando);
+        $resultado = mysqli_stmt_get_result($comando);
+
+        $linha = mysqli_fetch_array($resultado);
+        $genero = $linha['genero'];
+    }
+
+else {
+    $id_categoria = 0;
+    $genero = '';
+ }
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Categoria</title>
+    <title>Cadastro Categoria</title>
 </head>
-
 <body>
-    <h1> Cadastro de Categoria</h1>
+    <h1> Cadastro de Categoria</h1> 
 
-    <form action="salvar_categoria.php" method="GET">
+   <form action="salvar_categoria.php?idcategoria=<?php echo $id_categoria; ?>"    method="POST"> 
         Gênero: <br>
-        <input type="text" name="genero"> <br><br>
-
-
-        <input type="submit" value="Salvar">
-
-
-</body>
-
+        <input type="text" name="genero" value="<?php echo $genero; ?>" > <br><br>
+        
+        <input type="submit" value="Cadastrar">
+   </form>    
+</body> 
 </html>

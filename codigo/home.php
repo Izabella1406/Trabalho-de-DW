@@ -13,6 +13,7 @@
     <a href="form_categoria.php">Formulario de Categoria</a> <br>
     <a href="form_autor.php">Formulario de Autor</a> <br>
     <a href="form_reserva.php">Formulario de Reserva</a> <br>
+    <a href="listar_reserva.php">Lista de Reserva</a> <br>
     <a href="deslogar.php">Deslogar</a> <br>
 </body>
 

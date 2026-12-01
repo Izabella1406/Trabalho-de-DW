@@ -1,3 +1,35 @@
+<?php
+ if (isset($_GET['idusuario'])) {
+     $id_usuario = $_GET['idusuario'];
+
+       require_once "conexao.php";
+       $sql = "SELECT * FROM usuario WHERE idusuario = ?";
+       
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($comando, "i", $id_usuario);
+        mysqli_stmt_execute($comando);
+        $resultado = mysqli_stmt_get_result($comando);
+
+        $linha = mysqli_fetch_array($resultado);
+        $nome = $linha['nome'];
+        $email = $linha['email'];
+        $telefone = $linha['telefone'];
+        $senha = $linha['senha'];
+        $foto = $linha['foto'];
+        
+    }
+
+else {
+    $id_usuario = 0;
+    $nome = '';
+    $email = '';
+    $telefone = '';
+    $senha = '';
+    $foto = '';
+ }
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 

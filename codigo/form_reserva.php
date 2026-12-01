@@ -1,3 +1,30 @@
+<?php
+ if (isset($_GET['idreserva'])) {
+     $id_reserva = $_GET['idreserva'];
+
+       require_once "conexao.php";
+       $sql = "SELECT * FROM reserva WHERE idreserva = ?";
+       
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($comando, "i", $id_reserva);
+        mysqli_stmt_execute($comando);
+        $resultado = mysqli_stmt_get_result($comando);
+
+        $linha = mysqli_fetch_array($resultado);
+        $data_reserva = $linha['data_reserva'];
+        $id_usuario = $linha['idusuario'];
+        $id_livro = $linha['idlivro'];
+    }
+
+else {
+    $id_reserva = 0;
+    $data_reserva = '';
+    $id_usuario = '';
+    $id_livro = '';
+ }
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +35,9 @@
 <body>
     <h1> Cadastro de Reserva</h1>
 
-    <form action="salvar_reserva.php" method="GET">
+    <form action="salvar_reserva.php?idreserva=<?php echo $id_reserva; ?>" method="POST">
         Data de Reserva:
-        <input type="date" name="data_reserva"> <br><br>
+       <input type="date" name="data_reserva" value="<?php echo $data_reserva; ?>"> <br><br>
 
         Id do Usuário:
          <select name="idusuario">
@@ -29,6 +56,7 @@
                 $usuario_email = $usuarios['email'];
                 $usuario_telefone = $usuarios['telefone'];
                 $usuario_senha = $usuarios['senha'];
+                $usuario_foto = $usuarios['foto'];
 
                 echo "<option value='$usuario_id'>$usuario_nome</option>";
             }
@@ -59,7 +87,7 @@
        ?>
         </select>
         <br><br>
-        <input type="submit" value="Salvar">
-
+        
+        <input type="submit" value="Cadastrar Reserva">
 </body>
 </html>
