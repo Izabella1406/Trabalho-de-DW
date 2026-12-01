@@ -34,7 +34,7 @@
                 $autores_id = $autores['idautor'];
                 $autores_nome = $autores['nome'];
 
-                echo "<option value='$autores_id'> $autores_nome</option>";
+                echo "<option value='$autores_id'>$autores_nome</option>";
             }
 
             ?>

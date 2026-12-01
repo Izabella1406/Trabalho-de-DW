@@ -1,5 +1,4 @@
 <?php
-require_once "verificar_sessao.php";
 if (isset($_GET['idautor'])) {
     $id_autor = $_GET['idautor'];
 
