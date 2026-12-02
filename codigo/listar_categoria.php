@@ -7,7 +7,7 @@
     <title>Lista de Categorias</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="listas.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body>
@@ -15,7 +15,7 @@
 
     <h2>Lista de Categorias</h2>
 
-    <table border="1">
+    <table>
         <tr>
             <td>ID da Categoria</td>
             <td>Nome</td>
