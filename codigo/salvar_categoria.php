@@ -6,21 +6,18 @@ $id_categoria = $_GET['idcategoria'];
 $genero = $_POST['genero'];
 
 
-if($id_categoria == 0){
+if ($id_categoria == 0) {
     $sql = "INSERT INTO categoria (genero) VALUES (?)";
 
-$comando = mysqli_prepare($conexao,$sql);
-mysqli_stmt_bind_param($comando, "s", $genero);
-}
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "s", $genero);
+} else {
+    $sql = "UPDATE categoria SET genero = ? WHERE idcategoria = ?";
 
-else {
-     $sql = "UPDATE categoria SET genero = ? WHERE idcategoria = ?";
-    
-     $comando = mysqli_prepare($conexao,$sql);
-     mysqli_stmt_bind_param($comando, "si", $genero, $id_categoria);
-} 
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "si", $genero, $id_categoria);
+}
 
 mysqli_stmt_execute($comando);
 header("Location: home.php");
 echo "Operação realizada!";
-?>

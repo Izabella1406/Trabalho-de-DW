@@ -15,7 +15,7 @@ $resultado = mysqli_stmt_get_result($comando);
 $quantidade = mysqli_num_rows($resultado);
 
 if ($quantidade == 1) {
-  $usuario = mysqli_fetch_array($resultado);
+    $usuario = mysqli_fetch_array($resultado);
     $senha_banco = $usuario['senha'];
 
     if (password_verify($senha, $senha_banco)) {

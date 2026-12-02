@@ -39,4 +39,3 @@ if ($id_usuario == 0) {
 }
 
 header("Location: home.php");
-?>

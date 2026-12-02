@@ -12,17 +12,13 @@ if (isset($_GET['valor'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de usuários</title>
-    <style>
-        div {
-            border-style: solid;
-            margin-top: 5px;
-            margin-bottom: 5px;
-            width: 240px;
-        }
-    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
 
 <body>
+    <?php require_once "cabecalho.php"; ?>
     <h2>Pesquisa de Reseva</h2>
 
     <form action="pesquisar_reserva.php">
@@ -40,7 +36,7 @@ if (isset($_GET['valor'])) {
         if ($_GET['valor'] != "") {
             $valor = $_GET['valor'];
             $nome = "%" . $_GET['valor'] . "%";
-            
+
             require_once "conexao.php";
 
             $sql = "SELECT reserva.*, usuario.nome FROM reserva INNER JOIN usuario ON reserva.idusuario = usuario.idusuario

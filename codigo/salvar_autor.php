@@ -13,8 +13,7 @@ if ($id_autor == 0) {
 
     $comando = mysqli_prepare($conexao, $sql);
     mysqli_stmt_bind_param($comando, "ss", $nome_autor, $data_nascimento);
-} 
-else {
+} else {
     $sql = "UPDATE autor SET nome_autor = ?, data_nascimento = ? WHERE idautor = ?";
 
     $comando = mysqli_prepare($conexao, $sql);
