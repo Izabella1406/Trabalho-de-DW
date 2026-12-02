@@ -31,8 +31,24 @@ else {
 
    <form action="salvar_categoria.php?idcategoria=<?php echo $id_categoria; ?>"    method="POST"> 
         Gênero: <br>
-        <input type="text" name="genero" value="<?php echo $genero; ?>" > <br><br>
+        <input type="checkbox" name="genero" value="Romance" >
+        <label>Romance</label> <br><br>
         
+        <input type="checkbox" name="genero" value="Ficção" >
+        <label>Ficção</label> <br><br>
+
+        <input type="checkbox" name="genero" value="Fantasia" >
+        <label>Fantasia</label> <br><br>
+
+        <input type="checkbox" name="genero" value="Terror" >
+        <label>Terror</label> <br><br>
+
+        <input type="checkbox" name="genero" value="Drama " >
+        <label>Drama</label> <br><br>
+
+        <input type="checkbox" name="genero" value="Suspense" >
+        <label>Suspense</label> <br><br>
+
         <input type="submit" value="Cadastrar">
    </form>    
 </body> 
