@@ -1,32 +1,29 @@
 <?php
- if (isset($_GET['idusuario'])) {
-     $id_usuario = $_GET['idusuario'];
+if (isset($_GET['idusuario'])) {
+    $id_usuario = $_GET['idusuario'];
 
-       require_once "conexao.php";
-       $sql = "SELECT * FROM usuario WHERE idusuario = ?";
-       
-        $comando = mysqli_prepare($conexao, $sql);
-        mysqli_stmt_bind_param($comando, "i", $id_usuario);
-        mysqli_stmt_execute($comando);
-        $resultado = mysqli_stmt_get_result($comando);
+    require_once "conexao.php";
+    $sql = "SELECT * FROM usuario WHERE idusuario = ?";
 
-        $linha = mysqli_fetch_array($resultado);
-        $nome = $linha['nome'];
-        $email = $linha['email'];
-        $telefone = $linha['telefone'];
-        $senha = $linha['senha'];
-        $foto = $linha['foto'];
-        
-    }
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "i", $id_usuario);
+    mysqli_stmt_execute($comando);
+    $resultado = mysqli_stmt_get_result($comando);
 
-else {
+    $linha = mysqli_fetch_array($resultado);
+    $nome = $linha['nome'];
+    $email = $linha['email'];
+    $telefone = $linha['telefone'];
+    $senha = $linha['senha'];
+    $foto = $linha['foto'];
+} else {
     $id_usuario = 0;
     $nome = '';
     $email = '';
     $telefone = '';
     $senha = '';
     $foto = '';
- }
+}
 ?>
 
 
@@ -44,11 +41,13 @@ else {
 
     <form action="salvar_usuario.php" method="POST" enctype="multipart/form-data">
 
+        <input type="hidden" name="idusuario" value="<?php echo $id_usuario; ?>">
+
         Nome: <br>
-        <input type="text" name="nome"> <br><br>
+        <input type="text" name="nome" value="<?php echo $nome; ?>"> <br><br>
 
         Email: <br>
-        <input type="text" name="email"> <br><br>
+        <input type="email" name="email" value="<?php echo $email; ?>"> <br><br>
 
         Telefone: <br>
         <input type=" text" name="telefone"> <br><br>

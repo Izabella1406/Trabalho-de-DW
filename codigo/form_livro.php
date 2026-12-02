@@ -1,32 +1,29 @@
 <?php
- if (isset($_GET['idlivro'])) {
-     $id_livro = $_GET['idlivro'];
+if (isset($_GET['idlivro'])) {
+    $id_livro = $_GET['idlivro'];
 
-       require_once "conexao.php";
-       $sql = "SELECT * FROM livro WHERE idlivro = ?";
-       
-        $comando = mysqli_prepare($conexao, $sql);
-        mysqli_stmt_bind_param($comando, "i", $id_livro);
-        mysqli_stmt_execute($comando);
-        $resultado = mysqli_stmt_get_result($comando);
+    require_once "conexao.php";
+    $sql = "SELECT * FROM livro WHERE idlivro = ?";
 
-        $linha = mysqli_fetch_array($resultado);
-        $titulo = $linha['titulo'];
-        $ano_publicacao = $linha['ano_publicacao'];
-        $id_autor = $linha['idautor'];
-        $id_categoria = $linha['idcategoria'];
-        $foto = $linha['foto'];
-        
-    }
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "i", $id_livro);
+    mysqli_stmt_execute($comando);
+    $resultado = mysqli_stmt_get_result($comando);
 
-else {
+    $linha = mysqli_fetch_array($resultado);
+    $titulo = $linha['titulo'];
+    $ano_publicacao = $linha['ano_publicacao'];
+    $id_autor = $linha['idautor'];
+    $id_categoria = $linha['idcategoria'];
+    $foto = $linha['foto'];
+} else {
     $id_usuario = 0;
     $titulo = '';
     $ano_publicacao = '';
     $id_autor = '';
     $id_categoria = '';
     $foto = '';
- }
+}
 ?>
 
 <!DOCTYPE html>
@@ -43,11 +40,13 @@ else {
 
     <form action="salvar_livro.php" method="POST" enctype="multipart/form-data">
 
+        <input type="hidden" name="idlivro" value="<?php echo $id_livro; ?>">
+
         Titulo: <br>
-        <input type="text" name="titulo"> <br><br>
+        <input type="text" name="titulo" value="<?php echo $titulo; ?>"> <br><br>
 
         Ano de Publicação: <br>
-        <input type="date" name="ano_publicacao"> <br><br>
+        <input type="date" name="ano_publicacao" value="<?php echo $ano_publicacao; ?>"> <br><br>
 
         Id Autor: <br>
         <select name="idautor">
@@ -63,7 +62,7 @@ else {
 
             while ($autores = mysqli_fetch_array($autor)) {
                 $autores_id = $autores['idautor'];
-                $autores_nome = $autores['nome'];
+                $autores_nome = $autores['nome_autor'];
 
                 echo "<option value='$autores_id'>$autores_nome</option>";
             }

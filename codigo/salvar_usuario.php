@@ -2,7 +2,7 @@
 require_once "verificar_sessao.php";
 require_once "conexao.php";
 
-$id_usuario = $_GET['idusuario'];
+$id_usuario = $_POST['idusuario'];
 
 $nome = $_POST['nome'];
 $email = $_POST['email'];
@@ -27,20 +27,16 @@ if ($id_usuario == 0) {
     $sql = "INSERT INTO usuario (nome, email, telefone, senha, foto) VALUES (?, ?, ?, ?, ?)";
 
     $comando = mysqli_prepare($conexao, $sql);
-    mysqli_stmt_bind_param($comando,"sssss",$nome, $email, $telefone, $senha_nova, $novo_nome );
+    mysqli_stmt_bind_param($comando, "sssss", $nome, $email, $telefone, $senha_nova, $novo_nome);
     mysqli_stmt_execute($comando);
-
-}
-
-else {
+} else {
 
     $sql = "UPDATE usuario SET nome = ?, email = ?, telefone = ?,senha = ?, foto = ? WHERE idusuario = ?";
 
     $comando = mysqli_prepare($conexao, $sql);
-    mysqli_stmt_bind_param($comando,"sssssi", $nome, $email, $telefone, $senha_nova, $novo_nome, $id_usuario);
+    mysqli_stmt_bind_param($comando, "sssssi", $nome, $email, $telefone, $senha_nova, $novo_nome, $id_usuario);
     mysqli_stmt_execute($comando);
-
 }
 
 header("Location: home.php");
-
+?>
